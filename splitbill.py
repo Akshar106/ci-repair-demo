@@ -11,4 +11,8 @@ def split_by_weight(cents: int, weights: list[int]) -> list[int]:
 
 def split_evenly(cents: int, people: int) -> list[int]:
     """Shares that add up to the bill. The first people pay any cents left over."""
-    return split_by_weight(cents, [1] * people)
+    if people <= 0:
+        raise ValueError("need at least one person")
+    base = cents // people
+    remainder = cents % people
+    return [base + 1 if i < remainder else base for i in range(people)]
