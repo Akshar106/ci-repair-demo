@@ -1,0 +1,23 @@
+# Runs ci-repair-agent when the CI workflow fails. Based on examples/ci-repair.yml in that project.
+name: CI repair
+on:
+  workflow_run:
+    workflows: [CI] # the name of your test workflow
+    types: [completed]
+permissions:
+  contents: write
+  pull-requests: write
+  actions: read
+jobs:
+  repair:
+    uses: Akshar106/ci-repair-agent/.github/workflows/repair.yml@v0.2.0
+    with:
+      version: 0.2.0
+      model: gemini-3.5-flash-lite
+      max_cost: "0.50"
+    secrets: # the ones you have not set are simply empty
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+      LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+      LANGFUSE_BASE_URL: ${{ secrets.LANGFUSE_BASE_URL }}
