@@ -1,6 +1,6 @@
 import pytest
 
-from splitbill import split_evenly
+from splitbill import split_by_weight, split_evenly
 
 
 def test_it_divides_exactly():
@@ -15,3 +15,7 @@ def test_the_first_people_pay_the_left_over_cents():
 def test_nobody():
     with pytest.raises(ValueError):
         split_evenly(100, 0)
+
+
+def test_someone_who_ate_twice_as_much_pays_twice_as_much():
+    assert split_by_weight(900, [2, 1]) == [600, 300]
